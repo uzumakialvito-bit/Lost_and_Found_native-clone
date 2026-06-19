@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Backup Seluruh Tampilan (Views)</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+    .file-container { background: #fff; margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+    h3 { margin-top: 0; color: #d32f2f; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    xmp { background: #1e1e1e; color: #d4d4d4; padding: 15px; overflow-x: auto; border-radius: 5px; font-family: Consolas, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+    <h1>Kumpulan Seluruh View (Blade) Lost & Fine</h1>
+    <p>Gunakan file ini sebagai referensi source code. Semua tampilan (layout, home, auth, admin, items, profile) sudah dikumpulkan di bawah ini.</p>
+
+<div class="file-container">
+<h3>resources/views/layouts/app.blade.php</h3>
+<xmp>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Lost & Found - Universitas Amikom Yogyakarta')</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4a148c; /* Deep Purple from logo */
+            --secondary-color: #ffb300; /* Yellow/Gold from logo */
+            --accent-color: #f57c00; /* Orange from logo */
+            --bg-soft-purple: #faf5ff;
+            --text-dark: #1e1b4b;
+        }
+
+        body { 
+            font-family: 'Manrope', sans-serif; 
+            background: linear-gradient(135deg, #f8fafc 0%, #faf5ff 100%);
+            color: var(--text-dark);
+            padding-top: 80px; /* Space for fixed navbar */
+            min-height: 100vh;
+        }
+
+        /* Bootstrap Primary Color Overrides */
+        .text-primary { color: var(--primary-color) !important; }
+        .bg-primary { background-color: var(--primary-color) !important; }
+        .border-primary { border-color: var(--primary-color) !important; }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+            background-color: var(--secondary-color) !important;
+            border-color: var(--secondary-color) !important;
+            color: #000 !important;
+        }
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Navbar Customization */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #f3f4f6;
+            padding: 15px 0;
+        }
+        .navbar-brand { 
+            font-weight: 800; 
+            color: var(--primary-orange) !important; 
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #4b5563 !important;
+            padding: 8px 16px !important;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover, .nav-item.active .nav-link {
+            background: var(--primary-color);
+            color: var(--secondary-color) !important;
+            box-shadow: 0 4px 10px rgba(74, 20, 140, 0.2);
+        }
+
+        /* Buttons & Forms */
+        .btn-primary-custom {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            padding: 10px 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary-custom:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(255, 179, 0, 0.3);
+            color: #000; /* Black text on yellow for contrast */
+        }
+        .form-control, .form-select {
+            border-radius: 50px;
+            padding: 12px 20px;
+            border: 1px solid #e2e8f0;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+            background-color: #fff;
+        }
+
+        /* Cards */
+        .card-custom {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Badges */
+        .badge-custom {
+            border-radius: 50px;
+            padding: 6px 12px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .badge-lost { background-color: #ffe4e6; color: #e11d48; } /* Rose */
+        .badge-found { background-color: #ccfbf1; color: #0d9488; } /* Teal */
+        
+        .pill-category {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .pill-category:hover, .pill-category.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(245, 124, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ route('home') }}">
+                <img src="{{ asset('images/logo.jpeg') }}" alt="Logo" width="30" height="30" class="me-2 rounded-circle" style="object-fit: cover;">
+                Lost & Found
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
+                        <a class="nav-link" href="{{ route('home') }}">Beranda</a>
+                    </li>
+                    @guest
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="nav-link" href="{{ route('login') }}">Masuk</a></li>
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <a class="btn btn-primary-custom w-100" href="{{ route('register') }}">Daftar</a>
+                        </li>
+                    @else
+                        @if(Auth::user()->isAdmin())
+                            <li class="nav-item ms-lg-2"><a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
+                        @endif
+                        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                            <a class="btn btn-primary-custom w-100" href="{{ route('items.create') }}">
+                                <i class="bi bi-plus-lg me-1"></i> Lapor Barang
+                            </a>
+                        </li>
+                        <li class="nav-item ms-lg-3 mt-3 mt-lg-0 dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center p-0" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <img src="{{ Auth::user()->avatar_url }}" alt="Profile" class="rounded-circle me-2" width="36" height="36" style="object-fit:cover;">
+                                <span class="d-lg-none ms-2">{{ Auth::user()->name }}</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-2">
+                                <li><a class="dropdown-item py-2" href="{{ route('profile.edit') }}"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                                <li><a class="dropdown-item py-2" href="{{ route('items.my') }}"><i class="bi bi-list-task me-2"></i>Laporan Saya</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item py-2 text-danger"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    @endguest
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-vh-100">
+        @if(session('success'))
+            <div class="container mt-4">
+                <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm" role="alert">
+                    <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        @endif
+        @if(session('error'))
+            <div class="container mt-4">
+                <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        @endif
+
+        @yield('content')
+    </main>
+
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+        <div class="container text-center">
+            <h4 class="fw-bold text-white mb-3">
+                <img src="{{ asset('images/logo.jpeg') }}" alt="Logo" width="24" height="24" class="me-2 rounded-circle bg-white p-1" style="object-fit: cover;">
+                Lost & Found
+            </h4>
+            <p class="text-secondary mb-4">Membantu komunitas Amikom menemukan kembali barang yang hilang<br>dengan saling peduli dan berbagi informasi.</p>
+            <hr class="border-secondary">
+            <p class="text-secondary small mb-0">&copy; {{ date('Y') }} Universitas Amikom Yogyakarta.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/home.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('content')
+<!-- Hero Section -->
+<div class="position-relative" style="margin-top: -80px; padding-top: 140px; padding-bottom: 80px; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{{ asset('images/amikom-building.jpg') }}') top center/cover no-repeat;">
+    <div class="container position-relative z-index-1 text-center">
+        <h1 class="display-4 fw-bold text-white mb-3">Kehilangan atau Menemukan Barang?</h1>
+        <p class="lead text-light mb-5 mx-auto" style="max-width: 600px;">Platform komunitas Amikom untuk membantu menemukan kembali barang berharga Anda dengan cepat dan mudah.</p>
+        
+        <!-- Search & Filter Container -->
+        <div class="card-custom mx-auto p-2 p-md-3" style="max-width: 800px;">
+            <form action="{{ route('home') }}" method="GET">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-0 ps-3 pe-1"><i class="bi bi-search text-muted"></i></span>
+                            <input type="text" name="q" class="form-control border-0 shadow-none" placeholder="Cari barang, deskripsi, atau lokasi..." value="{{ request('q') }}">
+                        </div>
+                    </div>
+                    <div class="col-md-3 border-start">
+                        <select name="type" class="form-select border-0 shadow-none">
+                            <option value="">Semua Jenis</option>
+                            <option value="lost" {{ request('type') == 'lost' ? 'selected' : '' }}>Kehilangan</option>
+                            <option value="found" {{ request('type') == 'found' ? 'selected' : '' }}>Penemuan</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary-custom w-100 py-2">Cari Barang</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    
+    <!-- Category Pills -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+        <a href="{{ route('home', array_merge(request()->query(), ['category' => ''])) }}" class="pill-category {{ request('category') == '' ? 'active' : '' }}">
+            Semua
+        </a>
+        <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Elektronik'])) }}" class="pill-category {{ request('category') == 'Elektronik' ? 'active' : '' }}">
+            💻 Elektronik
+        </a>
+        <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Dokumen'])) }}" class="pill-category {{ request('category') == 'Dokumen' ? 'active' : '' }}">
+            📄 Dokumen
+        </a>
+        <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Aksesoris'])) }}" class="pill-category {{ request('category') == 'Aksesoris' ? 'active' : '' }}">
+            💍 Aksesoris
+        </a>
+        <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Pakaian'])) }}" class="pill-category {{ request('category') == 'Pakaian' ? 'active' : '' }}">
+            👕 Pakaian
+        </a>
+        <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Kartu Identitas'])) }}" class="pill-category {{ request('category') == 'Kartu Identitas' ? 'active' : '' }}">
+            💳 Kartu Identitas
+        </a>
+        <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Lainnya'])) }}" class="pill-category {{ request('category') == 'Lainnya' ? 'active' : '' }}">
+            📦 Lainnya
+        </a>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="row g-4">
+        @forelse($items as $item)
+            <div class="col-md-4 col-lg-3">
+                <div class="card card-custom h-100">
+                    <div class="position-relative card-img-top bg-light" style="height: 220px; overflow: hidden;">
+                        <img src="{{ $item->first_photo_url }}" class="w-100 h-100" alt="{{ $item->title }}" style="object-fit: cover;" onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/6366f1?text=Tanpa+Foto';">
+                        <div class="position-absolute top-0 end-0 m-3">
+                            <span class="badge badge-custom {{ $item->type == 'lost' ? 'badge-lost' : 'badge-found' }} shadow-sm">
+                                <i class="bi {{ $item->type == 'lost' ? 'bi-search' : 'bi-check-circle' }} me-1"></i> {{ $item->type_label }}
+                            </span>
+                        </div>
+                        <div class="position-absolute bottom-0 start-0 m-3">
+                            <span class="badge bg-dark bg-opacity-75 rounded-pill px-3 py-2 border border-white border-opacity-25">
+                                {{ $item->category }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h5 class="card-title fw-bold mb-3 text-truncate">{{ $item->title }}</h5>
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center text-muted small mb-2">
+                                <i class="bi bi-geo-alt-fill text-danger me-2"></i> 
+                                <span class="text-truncate">{{ $item->location }}</span>
+                            </div>
+                            <div class="d-flex align-items-center text-muted small">
+                                <i class="bi bi-clock-fill text-primary me-2"></i> 
+                                <span>{{ $item->created_at->diffForHumans() }}</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto d-flex align-items-center justify-content-between pt-3 border-top">
+                            <div class="d-flex align-items-center">
+                                <img src="{{ $item->user->avatar_url }}" class="rounded-circle me-2" width="24" height="24">
+                                <span class="small text-muted text-truncate" style="max-width: 100px;">{{ $item->user->name }}</span>
+                            </div>
+                            <a href="{{ route('items.show', $item) }}" class="btn btn-sm btn-light rounded-pill px-3 fw-bold text-primary">Detail <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="col-12 text-center py-5">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-state-2130362-1800926.png" alt="Empty" height="200" class="mb-4 opacity-75">
+                <h4 class="fw-bold text-muted">Belum ada laporan barang</h4>
+                <p class="text-secondary">Jadilah yang pertama membuat laporan kehilangan atau penemuan barang.</p>
+                <a href="{{ route('items.create') }}" class="btn btn-primary-custom mt-2">Buat Laporan Sekarang</a>
+            </div>
+        @endforelse
+    </div>
+
+    <div class="d-flex justify-content-center mt-5">
+        {{ $items->links('pagination::bootstrap-5') }}
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/items/create.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Buat Laporan - Lost & Fine')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h4 class="mb-0">Buat Laporan Baru</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ route('items.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    
+                    <div class="mb-4">
+                        <label class="form-label d-block fw-bold">Jenis Laporan</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="type" id="type_lost" value="lost" {{ old('type') == 'lost' ? 'checked' : '' }} required>
+                            <label class="btn btn-outline-danger" for="type_lost">
+                                <i class="bi bi-search me-2"></i>Kehilangan Barang
+                            </label>
+
+                            <input type="radio" class="btn-check" name="type" id="type_found" value="found" {{ old('type') == 'found' ? 'checked' : '' }} required>
+                            <label class="btn btn-outline-success" for="type_found">
+                                <i class="bi bi-box-seam me-2"></i>Menemukan Barang
+                            </label>
+                        </div>
+                        @error('type')
+                            <div class="text-danger mt-1 small">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-bold">Nama/Judul Barang <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title" value="{{ old('title') }}" placeholder="Contoh: Kunci Motor Honda, Dompet Hitam" required>
+                        @error('title')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="category" class="form-label fw-bold">Kategori <span class="text-danger">*</span></label>
+                            <select class="form-select @error('category') is-invalid @enderror" id="category" name="category" required>
+                                <option value="">Pilih Kategori...</option>
+                                @foreach(['Elektronik', 'Dokumen', 'Aksesoris', 'Pakaian', 'Kartu Identitas', 'Lainnya'] as $cat)
+                                    <option value="{{ $cat }}" {{ old('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                                @endforeach
+                            </select>
+                            @error('category')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label for="location" class="form-label fw-bold">Lokasi <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('location') is-invalid @enderror" id="location" name="location" value="{{ old('location') }}" placeholder="Contoh: Parkiran Depan, Gedung 4 Lantai 2" required>
+                            @error('location')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-bold">Deskripsi Detail <span class="text-danger">*</span></label>
+                        <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="4" placeholder="Jelaskan ciri-ciri khusus, warna, merek, waktu kejadian, dll." required>{{ old('description') }}</textarea>
+                        @error('description')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="photos" class="form-label fw-bold">Foto Barang (Maksimal 3)</label>
+                        <input class="form-control @error('photos') is-invalid @enderror @error('photos.*') is-invalid @enderror" type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/jpg" multiple>
+                        <div class="form-text">Format yang didukung: JPG, PNG. Maksimal 2MB per foto.</div>
+                        @error('photos')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        @error('photos.*')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{{ route('home') }}" class="btn btn-light me-2">Batal</a>
+                        <button type="submit" class="btn btn-primary">Simpan Laporan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/items/edit.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Edit Laporan - Lost & Fine')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h4 class="mb-0">Edit Laporan</h4>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ route('items.update', $item) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PATCH')
+                    
+                    <div class="mb-3">
+                        <label class="form-label d-block fw-bold">Jenis Laporan</label>
+                        <input type="text" class="form-control" value="{{ $item->type_label }}" disabled>
+                        <div class="form-text">Jenis laporan tidak dapat diubah.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-bold">Nama/Judul Barang <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title" value="{{ old('title', $item->title) }}" required>
+                        @error('title')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="category" class="form-label fw-bold">Kategori <span class="text-danger">*</span></label>
+                            <select class="form-select @error('category') is-invalid @enderror" id="category" name="category" required>
+                                @foreach(['Elektronik', 'Dokumen', 'Aksesoris', 'Pakaian', 'Kartu Identitas', 'Lainnya'] as $cat)
+                                    <option value="{{ $cat }}" {{ old('category', $item->category) == $cat ? 'selected' : '' }}>{{ $cat }}</option>
+                                @endforeach
+                            </select>
+                            @error('category')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label for="location" class="form-label fw-bold">Lokasi <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('location') is-invalid @enderror" id="location" name="location" value="{{ old('location', $item->location) }}" required>
+                            @error('location')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-bold">Deskripsi Detail <span class="text-danger">*</span></label>
+                        <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="4" required>{{ old('description', $item->description) }}</textarea>
+                        @error('description')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Foto Barang Saat Ini</label>
+                        @if($item->photos->count() > 0)
+                            <div class="row g-2 mb-3">
+                                @foreach($item->photos as $photo)
+                                    <div class="col-auto position-relative">
+                                        <img src="{{ Storage::url($photo->path) }}" alt="Foto Barang" class="img-thumbnail" style="height: 100px; width: 100px; object-fit: cover;">
+                                        <div class="form-check mt-1">
+                                            <input class="form-check-input" type="checkbox" name="delete_photos[]" value="{{ $photo->id }}" id="delete_photo_{{ $photo->id }}">
+                                            <label class="form-check-label text-danger small" for="delete_photo_{{ $photo->id }}">
+                                                Hapus Foto
+                                            </label>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <p class="text-muted small">Belum ada foto.</p>
+                        @endif
+
+                        <label for="photos" class="form-label fw-bold">Tambah Foto Baru</label>
+                        <input class="form-control @error('photos') is-invalid @enderror @error('photos.*') is-invalid @enderror" type="file" id="photos" name="photos[]" accept="image/jpeg,image/png,image/jpg" multiple>
+                        <div class="form-text">Format yang didukung: JPG, PNG. Maksimal 2MB per foto. Total foto (lama + baru) maksimal 3.</div>
+                        @error('photos')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                        @error('photos.*')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="status" class="form-label fw-bold">Status Laporan <span class="text-danger">*</span></label>
+                        <select class="form-select @error('status') is-invalid @enderror" id="status" name="status" required>
+                            <option value="active" {{ old('status', $item->status) == 'active' ? 'selected' : '' }}>Aktif (Belum Selesai)</option>
+                            <option value="resolved" {{ old('status', $item->status) == 'resolved' ? 'selected' : '' }}>Selesai (Barang Telah Kembali/Ditemukan)</option>
+                            <option value="closed" {{ old('status', $item->status) == 'closed' ? 'selected' : '' }}>Tutup (Batalkan Laporan)</option>
+                        </select>
+                        @error('status')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <a href="{{ route('items.show', $item) }}" class="btn btn-light me-2">Batal</a>
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/items/my-items.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Laporan Saya - Lost & Fine')
+
+@section('content')
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2 class="fw-bold">Laporan Saya</h2>
+        <p class="text-muted">Kelola barang yang Anda laporkan hilang atau ditemukan.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{{ route('items.create') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-2"></i>Buat Laporan Baru
+        </a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Barang</th>
+                        <th>Kategori</th>
+                        <th>Status</th>
+                        <th>Tanggal</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($items as $item)
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    @if($item->photos->count() > 0)
+                                        <img src="{{ $item->first_photo_url }}" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;" alt="{{ $item->title }}">
+                                    @else
+                                        <div class="rounded me-3 bg-light d-flex align-items-center justify-content-center text-muted" style="width: 50px; height: 50px;">
+                                            <i class="bi bi-image"></i>
+                                        </div>
+                                    @endif
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <a href="{{ route('items.show', $item) }}" class="text-decoration-none text-dark fw-bold">
+                                                {{ $item->title }}
+                                            </a>
+                                        </h6>
+                                        <span class="badge {{ $item->type == 'lost' ? 'bg-danger' : 'bg-success' }} small">
+                                            {{ $item->type_label }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ $item->category }}</td>
+                            <td>
+                                @if($item->status == 'active')
+                                    <span class="badge bg-primary">Aktif</span>
+                                @elseif($item->status == 'resolved')
+                                    <span class="badge bg-success">Selesai</span>
+                                @else
+                                    <span class="badge bg-secondary">Ditutup</span>
+                                @endif
+                            </td>
+                            <td>
+                                <div class="small">{{ $item->created_at->format('d M Y') }}</div>
+                                <div class="text-muted small">{{ $item->created_at->format('H:i') }}</div>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group">
+                                    <a href="{{ route('items.show', $item) }}" class="btn btn-sm btn-outline-secondary" title="Lihat">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ route('items.edit', $item) }}" class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form action="{{ route('items.destroy', $item) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus laporan ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <div class="text-muted">
+                                    <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+                                    <p class="mb-0">Belum ada laporan yang Anda buat.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if($items->hasPages())
+        <div class="card-footer bg-white pt-3 pb-0">
+            {{ $items->links() }}
+        </div>
+    @endif
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/items/show.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', $item->title . ' - Lost & Fine')
+
+@section('content')
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 mb-4">
+            @if($item->photos->count() > 0)
+                <div id="itemCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner" style="height: 400px;">
+                        @foreach($item->photos as $index => $photo)
+                            <div class="carousel-item {{ $index === 0 ? 'active' : '' }} h-100">
+                                <img src="{{ asset('storage/' . $photo->path) }}" class="d-block w-100 h-100" style="object-fit: cover;" alt="Foto Barang">
+                            </div>
+                        @endforeach
+                    </div>
+                    @if($item->photos->count() > 1)
+                        <button class="carousel-control-prev" type="button" data-bs-target="#itemCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#itemCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    @endif
+                </div>
+            @else
+                <div class="bg-light text-center py-5" style="height: 300px; display: flex; align-items: center; justify-content: center;">
+                    <span class="text-muted"><i class="bi bi-camera me-2"></i>Tidak ada foto</span>
+                </div>
+            @endif
+
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="badge {{ $item->type == 'lost' ? 'bg-danger' : 'bg-success' }} mb-2 px-3 py-2">
+                            Laporan {{ $item->type_label }}
+                        </span>
+                        <span class="badge bg-secondary mb-2 px-3 py-2 ms-1">
+                            {{ $item->category }}
+                        </span>
+                        @if($item->status != 'active')
+                            <span class="badge bg-dark mb-2 px-3 py-2 ms-1">
+                                Status: {{ $item->status_label }}
+                            </span>
+                        @endif
+                        <h2 class="card-title fw-bold mb-0">{{ $item->title }}</h2>
+                    </div>
+                    
+                    @can('update', $item)
+                        <div class="dropdown">
+                            <button class="btn btn-light" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{{ route('items.edit', $item) }}"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                                <li>
+                                    <form action="{{ route('items.destroy', $item) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus laporan ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="dropdown-item text-danger"><i class="bi bi-trash me-2"></i>Hapus</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    @endcan
+                </div>
+
+                <p class="text-muted mb-4">
+                    <i class="bi bi-clock me-1"></i> Diposting {{ $item->created_at->translatedFormat('d M Y, H:i') }}
+                    <span class="mx-2">•</span>
+                    <i class="bi bi-geo-alt me-1"></i> Lokasi: <strong>{{ $item->location }}</strong>
+                </p>
+
+                <h5 class="fw-bold">Deskripsi</h5>
+                <p class="card-text" style="white-space: pre-wrap;">{{ $item->description }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Informasi Pelapor</h5>
+                <div class="d-flex align-items-center mb-4">
+                    <img src="{{ $item->user->avatar_url }}" class="rounded-circle me-3" width="60" height="60" alt="Avatar">
+                    <div>
+                        <h6 class="mb-1 fw-bold">{{ $item->user->name }}</h6>
+                        @if($item->user->nim_nik)
+                            <p class="text-muted mb-0 small">{{ $item->user->nim_nik }}</p>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    @if($item->user->phone)
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $item->user->phone) }}" target="_blank" class="btn btn-success">
+                            <i class="bi bi-whatsapp me-2"></i>Hubungi WhatsApp
+                        </a>
+                    @endif
+                    <a href="mailto:{{ $item->user->email }}" class="btn btn-outline-primary">
+                        <i class="bi bi-envelope me-2"></i>Kirim Email
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @auth
+            @if(Auth::id() !== $item->user_id)
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-link text-danger text-decoration-none" data-bs-toggle="modal" data-bs-target="#reportModal">
+                        <i class="bi bi-flag me-1"></i> Laporkan Postingan Ini
+                    </button>
+                </div>
+
+                <!-- Report Modal -->
+                <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content border-0 shadow">
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title fw-bold" id="reportModalLabel"><i class="bi bi-flag me-2"></i>Laporkan Postingan</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <form action="{{ route('items.report', $item) }}" method="POST">
+                                @csrf
+                                <div class="modal-body p-4">
+                                    <p class="text-muted small mb-4">Laporan Anda bersifat anonim dan akan ditinjau oleh Admin. Jika postingan ini melanggar aturan atau merupakan penipuan, harap beri tahu kami.</p>
+                                    
+                                    <div class="mb-3">
+                                        <label for="reason" class="form-label fw-bold">Alasan Pelaporan</label>
+                                        <select class="form-select" id="reason" name="reason" required>
+                                            <option value="">Pilih Alasan...</option>
+                                            <option value="Penipuan / Spam">Penipuan / Spam</option>
+                                            <option value="Informasi Palsu">Informasi Palsu</option>
+                                            <option value="Konten Tidak Pantas">Konten Tidak Pantas</option>
+                                            <option value="Lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="details" class="form-label fw-bold">Detail Tambahan</label>
+                                        <textarea class="form-control" id="details" name="details" rows="3" placeholder="Jelaskan secara singkat mengapa postingan ini bermasalah..." required></textarea>
+                                    </div>
+                                </div>
+                                <div class="modal-footer bg-light">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                    <button type="submit" class="btn btn-danger">Kirim Laporan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        @endauth
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/profile/edit.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Profil Saya - Lost & Fine')
+
+@section('content')
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <img src="{{ $user->avatar_url }}" class="rounded-circle mb-3 border" style="width: 120px; height: 120px; object-fit: cover;" alt="Avatar">
+                <h4 class="fw-bold mb-1">{{ $user->name }}</h4>
+                <p class="text-muted mb-3">{{ $user->email }}</p>
+                <div class="badge bg-primary mb-2">{{ $user->isAdmin() ? 'Administrator' : 'Mahasiswa/Staf' }}</div>
+                
+                <hr>
+                
+                <div class="d-flex justify-content-between text-muted small px-3">
+                    <span>Bergabung sejak</span>
+                    <span>{{ $user->created_at->format('M Y') }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white pt-4 pb-0 border-bottom-0">
+                <h5 class="fw-bold">Informasi Profil</h5>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PATCH')
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-bold">Nama Lengkap</label>
+                        <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name', $user->name) }}" required>
+                        @error('name')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold">Email Institusi</label>
+                        <input type="email" class="form-control" value="{{ $user->email }}" disabled>
+                        <div class="form-text">Email tidak dapat diubah.</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="nim_nik" class="form-label fw-bold">NIM / NIK</label>
+                            <input type="text" class="form-control @error('nim_nik') is-invalid @enderror" id="nim_nik" name="nim_nik" value="{{ old('nim_nik', $user->nim_nik) }}">
+                            @error('nim_nik')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label fw-bold">No. HP / WhatsApp</label>
+                            <input type="text" class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="Contoh: 081234567890">
+                            @error('phone')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="avatar" class="form-label fw-bold">Foto Profil (Opsional)</label>
+                        <input class="form-control @error('avatar') is-invalid @enderror" type="file" id="avatar" name="avatar" accept="image/jpeg,image/png,image/jpg">
+                        <div class="form-text">Biarkan kosong jika tidak ingin mengubah foto.</div>
+                        @error('avatar')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">Simpan Profil</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white pt-4 pb-0 border-bottom-0">
+                <h5 class="fw-bold text-danger">Ubah Password</h5>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ route('profile.password') }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+
+                    <div class="mb-3">
+                        <label for="current_password" class="form-label fw-bold">Password Saat Ini</label>
+                        <input type="password" class="form-control @error('current_password') is-invalid @enderror" id="current_password" name="current_password" required>
+                        @error('current_password')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-bold">Password Baru</label>
+                        <input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" required>
+                        @error('password')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password_confirmation" class="form-label fw-bold">Konfirmasi Password Baru</label>
+                        <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required>
+                    </div>
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-danger">Ubah Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/auth/login.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Masuk - Lost & Found')
+
+@section('content')
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card card-custom p-3 p-md-4">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <img src="{{ asset('images/logo.jpeg') }}" alt="Logo" width="80" height="80" class="rounded-circle shadow-sm" style="object-fit: cover; border: 3px solid var(--bg-soft-purple);">
+                        </div>
+                        <h3 class="fw-bold mb-1">Selamat Datang Kembali!</h3>
+                        <p class="text-muted">Masuk ke akun Lost & Found Amikom Anda.</p>
+                    </div>
+
+                    <form method="POST" action="{{ route('login') }}">
+                        @csrf
+
+                        <div class="mb-4">
+                            <label for="email" class="form-label fw-semibold text-secondary">Email Institusi</label>
+                            <input type="email" class="form-control form-control-lg bg-light border-0 @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="nim@students.amikom.ac.id" required autofocus>
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <label for="password" class="form-label fw-semibold text-secondary mb-0">Password</label>
+                            </div>
+                            <input type="password" class="form-control form-control-lg bg-light border-0 @error('password') is-invalid @enderror" id="password" name="password" placeholder="••••••••" required>
+                            @error('password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input shadow-none" id="remember" name="remember">
+                            <label class="form-check-label text-muted" for="remember">Ingat Saya</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom btn-lg w-100 mb-3">Masuk Sekarang</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-muted mb-0">Belum punya akun? <a href="{{ route('register') }}" class="text-decoration-none fw-bold" style="color: var(--secondary-color);">Daftar di sini</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/auth/register.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Daftar - Lost & Found')
+
+@section('content')
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card card-custom p-3 p-md-4">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <img src="{{ asset('images/logo.jpeg') }}" alt="Logo" width="80" height="80" class="rounded-circle shadow-sm" style="object-fit: cover; border: 3px solid var(--bg-soft-purple);">
+                        </div>
+                        <h3 class="fw-bold mb-1">Buat Akun Baru</h3>
+                        <p class="text-muted">Bergabung dengan komunitas Lost & Found Amikom.</p>
+                    </div>
+
+                    <form method="POST" action="{{ route('register') }}">
+                        @csrf
+
+                        <div class="mb-4">
+                            <label for="name" class="form-label fw-semibold text-secondary">Nama Lengkap</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0 @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" placeholder="Budi Santoso" required autofocus>
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="email" class="form-label fw-semibold text-secondary">Email Institusi (@students.amikom.ac.id)</label>
+                            <input type="email" class="form-control form-control-lg bg-light border-0 @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email') }}" placeholder="nim@students.amikom.ac.id" required>
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="nim_nik" class="form-label fw-semibold text-secondary">NIM / NIK <span class="text-muted fw-normal">(Opsional)</span></label>
+                                <input type="text" class="form-control form-control-lg bg-light border-0 @error('nim_nik') is-invalid @enderror" id="nim_nik" name="nim_nik" value="{{ old('nim_nik') }}" placeholder="24.11.1234">
+                                @error('nim_nik')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label for="phone" class="form-label fw-semibold text-secondary">No. WhatsApp <span class="text-muted fw-normal">(Opsional)</span></label>
+                                <input type="text" class="form-control form-control-lg bg-light border-0 @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone') }}" placeholder="08123456789">
+                                @error('phone')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="password" class="form-label fw-semibold text-secondary">Password</label>
+                                <input type="password" class="form-control form-control-lg bg-light border-0 @error('password') is-invalid @enderror" id="password" name="password" placeholder="Min. 8 karakter" required>
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label for="password_confirmation" class="form-label fw-semibold text-secondary">Konfirmasi Password</label>
+                                <input type="password" class="form-control form-control-lg bg-light border-0" id="password_confirmation" name="password_confirmation" placeholder="Ulangi password" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom btn-lg w-100 mb-3 mt-2">Daftar Sekarang</button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-muted mb-0">Sudah punya akun? <a href="{{ route('login') }}" class="text-decoration-none fw-bold" style="color: var(--secondary-color);">Masuk di sini</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/admin/dashboard.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Admin Dashboard - Lost & Fine')
+
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Dashboard Admin</h2>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-primary text-white h-100">
+            <div class="card-body d-flex flex-column justify-content-center text-center p-4">
+                <i class="bi bi-people fs-1 mb-2"></i>
+                <h5 class="card-title">Total Pengguna</h5>
+                <h2 class="fw-bold mb-0">{{ $stats['total_users'] }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-info text-white h-100">
+            <div class="card-body d-flex flex-column justify-content-center text-center p-4">
+                <i class="bi bi-box-seam fs-1 mb-2"></i>
+                <h5 class="card-title">Total Laporan Barang</h5>
+                <h2 class="fw-bold mb-0">{{ $stats['total_items'] }}</h2>
+                <div class="small mt-2">
+                    <span class="me-2 text-danger"><i class="bi bi-search me-1"></i> {{ $stats['lost_items'] }} Hilang</span>
+                    <span class="text-success"><i class="bi bi-check-circle me-1"></i> {{ $stats['found_items'] }} Ditemukan</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-success text-white h-100">
+            <div class="card-body d-flex flex-column justify-content-center text-center p-4">
+                <i class="bi bi-check2-all fs-1 mb-2"></i>
+                <h5 class="card-title">Kasus Selesai</h5>
+                <h2 class="fw-bold mb-0">{{ $stats['resolved_items'] }}</h2>
+                <div class="small mt-2">Dari {{ $stats['total_items'] }} total laporan</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-danger text-white h-100">
+            <div class="card-body d-flex flex-column justify-content-center text-center p-4">
+                <i class="bi bi-exclamation-triangle fs-1 mb-2"></i>
+                <h5 class="card-title">Laporan Masalah</h5>
+                <h2 class="fw-bold mb-0">{{ $stats['pending_reports'] }}</h2>
+                <a href="{{ route('admin.reports') }}" class="text-white small text-decoration-none mt-2">Lihat detail <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Laporan Barang Terbaru -->
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center pt-3 pb-2 border-bottom-0">
+                <h5 class="fw-bold mb-0">Laporan Barang Terbaru</h5>
+                <a href="{{ route('admin.items') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Barang</th>
+                                <th>Pelapor</th>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($recentItems as $item)
+                                <tr>
+                                    <td class="ps-4">
+                                        <a href="{{ route('items.show', $item) }}" class="text-decoration-none text-dark fw-bold">
+                                            {{ $item->title }}
+                                        </a>
+                                        <br>
+                                        <span class="badge {{ $item->type == 'lost' ? 'bg-danger' : 'bg-success' }} small">
+                                            {{ $item->type_label }}
+                                        </span>
+                                    </td>
+                                    <td>{{ $item->user->name }}</td>
+                                    <td>
+                                        @if($item->status == 'active')
+                                            <span class="badge bg-primary">Aktif</span>
+                                        @elseif($item->status == 'resolved')
+                                            <span class="badge bg-success">Selesai</span>
+                                        @else
+                                            <span class="badge bg-secondary">Ditutup</span>
+                                        @endif
+                                    </td>
+                                    <td><small class="text-muted">{{ $item->created_at->diffForHumans() }}</small></td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">Belum ada laporan.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pengguna Terbaru -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center pt-3 pb-2 border-bottom-0">
+                <h5 class="fw-bold mb-0">Pengguna Baru</h5>
+                <a href="{{ route('admin.users') }}" class="btn btn-sm btn-outline-primary">Lihat Semua</a>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @forelse($recentUsers as $user)
+                        <li class="list-group-item d-flex align-items-center py-3">
+                            <img src="{{ $user->avatar_url }}" class="rounded-circle me-3" width="40" height="40" alt="Avatar">
+                            <div>
+                                <h6 class="mb-0 fw-bold">{{ $user->name }}</h6>
+                                <small class="text-muted">{{ $user->email }}</small>
+                            </div>
+                        </li>
+                    @empty
+                        <li class="list-group-item text-center py-4 text-muted">Belum ada pengguna.</li>
+                    @endforelse
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/admin/items.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Manajemen Postingan - Admin Lost & Fine')
+
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Manajemen Postingan Barang</h2>
+    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Kembali ke Dashboard
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Barang & Deskripsi</th>
+                        <th>Pelapor</th>
+                        <th>Kategori</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($items as $item)
+                        <tr>
+                            <td class="ps-4">#{{ $item->id }}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    @if($item->photos->count() > 0)
+                                        <img src="{{ $item->first_photo_url }}" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;" alt="{{ $item->title }}">
+                                    @else
+                                        <div class="rounded me-3 bg-light d-flex align-items-center justify-content-center text-muted" style="width: 50px; height: 50px;">
+                                            <i class="bi bi-image"></i>
+                                        </div>
+                                    @endif
+                                    <div>
+                                        <a href="{{ route('items.show', $item) }}" class="text-decoration-none text-dark fw-bold d-block" target="_blank">
+                                            {{ \Illuminate\Support\Str::limit($item->title, 40) }}
+                                        </a>
+                                        <span class="badge {{ $item->type == 'lost' ? 'bg-danger' : 'bg-success' }} small">
+                                            {{ $item->type_label }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold">{{ $item->user->name }}</div>
+                                <div class="text-muted small">{{ $item->user->email }}</div>
+                            </td>
+                            <td>{{ $item->category }}</td>
+                            <td>
+                                @if($item->status == 'active')
+                                    <span class="badge bg-primary">Aktif</span>
+                                @elseif($item->status == 'resolved')
+                                    <span class="badge bg-success">Selesai</span>
+                                @else
+                                    <span class="badge bg-secondary">Ditutup</span>
+                                @endif
+                                
+                                @if($item->reports->count() > 0)
+                                    <div class="mt-1">
+                                        <span class="badge bg-danger">
+                                            <i class="bi bi-flag-fill me-1"></i> {{ $item->reports->count() }} Laporan
+                                        </span>
+                                    </div>
+                                @endif
+                            </td>
+                            <td class="text-end pe-4">
+                                <form action="{{ route('admin.items.destroy', $item) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus postingan ini secara permanen?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger" title="Hapus Permanen">
+                                        <i class="bi bi-trash"></i> Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                Tidak ada data postingan barang.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if($items->hasPages())
+        <div class="card-footer bg-white pt-3 pb-0">
+            {{ $items->links() }}
+        </div>
+    @endif
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/admin/users.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Manajemen Pengguna - Admin Lost & Fine')
+
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Manajemen Pengguna</h2>
+    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Kembali ke Dashboard
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Pengguna</th>
+                        <th>Kontak</th>
+                        <th>Role / Status</th>
+                        <th>Total Postingan</th>
+                        <th>Terdaftar</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($users as $user)
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <img src="{{ $user->avatar_url }}" class="rounded-circle me-3" style="width: 40px; height: 40px; object-fit: cover;" alt="Avatar">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">{{ $user->name }}</h6>
+                                        <small class="text-muted">{{ $user->nim_nik ?? '-' }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div><a href="mailto:{{ $user->email }}" class="text-decoration-none">{{ $user->email }}</a></div>
+                                @if($user->phone)
+                                    <div class="small text-muted">{{ $user->phone }}</div>
+                                @endif
+                            </td>
+                            <td>
+                                @if($user->role === 'admin')
+                                    <span class="badge bg-dark">Admin</span>
+                                @elseif($user->role === 'suspended')
+                                    <span class="badge bg-danger">Ditangguhkan</span>
+                                @else
+                                    <span class="badge bg-success">Aktif</span>
+                                @endif
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary rounded-pill">{{ $user->items_count }}</span>
+                            </td>
+                            <td>
+                                <small>{{ $user->created_at->format('d M Y') }}</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                @if(!$user->isAdmin())
+                                    <form action="{{ route('admin.users.suspend', $user) }}" method="POST">
+                                        @csrf
+                                        @method('PATCH')
+                                        @if($user->role === 'suspended')
+                                            <button type="submit" class="btn btn-sm btn-success" title="Aktifkan Akun">
+                                                <i class="bi bi-check-circle me-1"></i> Aktifkan
+                                            </button>
+                                        @else
+                                            <button type="submit" class="btn btn-sm btn-warning" title="Tangguhkan Akun" onclick="return confirm('Yakin ingin menangguhkan pengguna ini? Mereka tidak akan bisa login.')">
+                                                <i class="bi bi-slash-circle me-1"></i> Tangguhkan
+                                            </button>
+                                        @endif
+                                    </form>
+                                @else
+                                    <span class="badge bg-light text-dark border">Tidak ada aksi</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if($users->hasPages())
+        <div class="card-footer bg-white pt-3 pb-0">
+            {{ $users->links() }}
+        </div>
+    @endif
+</div>
+@endsection
+</xmp>
+</div>
+
+<div class="file-container">
+<h3>resources/views/admin/reports.blade.php</h3>
+<xmp>
+@extends('layouts.app')
+
+@section('title', 'Laporan Masalah - Admin Lost & Fine')
+
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Laporan Masalah dari Pengguna</h2>
+    <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i>Kembali ke Dashboard
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Pelapor</th>
+                        <th>Barang yang Dilaporkan</th>
+                        <th>Alasan Laporan</th>
+                        <th>Tanggal</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($reports as $report)
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-bold">{{ $report->reporter->name }}</div>
+                                <small class="text-muted">{{ $report->reporter->email }}</small>
+                            </td>
+                            <td>
+                                @if($report->item)
+                                    <a href="{{ route('items.show', $report->item) }}" target="_blank" class="text-decoration-none fw-bold">
+                                        {{ \Illuminate\Support\Str::limit($report->item->title, 30) }}
+                                    </a>
+                                    <div class="small text-muted">Milik: {{ $report->item->user->name }}</div>
+                                @else
+                                    <span class="text-muted fst-italic">Barang telah dihapus</span>
+                                @endif
+                            </td>
+                            <td>
+                                <span class="badge bg-danger mb-1">{{ $report->reason }}</span>
+                                <div class="small" style="max-width: 250px;">{{ $report->details }}</div>
+                            </td>
+                            <td>
+                                <small>{{ $report->created_at->format('d M Y, H:i') }}</small>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group">
+                                    @if($report->item)
+                                        <form action="{{ route('admin.items.destroy', $report->item) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus postingan bermasalah ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus Postingan">
+                                                <i class="bi bi-trash"></i> Hapus Post
+                                            </button>
+                                        </form>
+                                    @endif
+                                    
+                                    <form action="{{ route('admin.reports.dismiss', $report) }}" method="POST" class="d-inline ms-1" onsubmit="return confirm('Abaikan dan hapus laporan ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary" title="Abaikan Laporan">
+                                            <i class="bi bi-x-circle"></i> Abaikan
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-check-circle fs-1 d-block mb-3 text-success"></i>
+                                Tidak ada laporan masalah.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if($reports->hasPages())
+        <div class="card-footer bg-white pt-3 pb-0">
+            {{ $reports->links() }}
+        </div>
+    @endif
+</div>
+@endsection
+</xmp>
+</div>
+
+</body>
+</html>
