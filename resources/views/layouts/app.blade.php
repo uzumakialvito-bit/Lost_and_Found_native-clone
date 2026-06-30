@@ -6,8 +6,8 @@
     <title>@yield('title', 'Lost & Found - Universitas Amikom Yogyakarta')</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- FontAwesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +180,7 @@
                         @endif
                         <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
                             <a class="btn btn-primary-custom w-100" href="{{ route('items.create') }}">
-                                <i class="bi bi-plus-lg me-1"></i> Lapor Barang
+                                <i class="fas fa-plus me-1"></i> Lapor Barang
                             </a>
                         </li>
                         <li class="nav-item ms-lg-3 mt-3 mt-lg-0 dropdown">
@@ -189,13 +189,13 @@
                                 <span class="d-lg-none ms-2">{{ Auth::user()->name }}</span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 mt-2">
-                                <li><a class="dropdown-item py-2" href="{{ route('profile.edit') }}"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
-                                <li><a class="dropdown-item py-2" href="{{ route('items.my') }}"><i class="bi bi-list-task me-2"></i>Laporan Saya</a></li>
+                                <li><a class="dropdown-item py-2" href="{{ route('profile.edit') }}"><i class="fas fa-user me-2"></i>Profil Saya</a></li>
+                                <li><a class="dropdown-item py-2" href="{{ route('items.my') }}"><i class="fas fa-list-check me-2"></i>Laporan Saya</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <form action="{{ route('logout') }}" method="POST">
                                         @csrf
-                                        <button type="submit" class="dropdown-item py-2 text-danger"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button>
+                                        <button type="submit" class="dropdown-item py-2 text-danger"><i class="fas fa-sign-out-alt me-2"></i>Keluar</button>
                                     </form>
                                 </li>
                             </ul>
@@ -210,7 +210,7 @@
         @if(session('success'))
             <div class="container mt-4">
                 <div class="alert alert-success alert-dismissible fade show rounded-4 border-0 shadow-sm" role="alert">
-                    <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+                    <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             </div>
@@ -218,7 +218,7 @@
         @if(session('error'))
             <div class="container mt-4">
                 <div class="alert alert-danger alert-dismissible fade show rounded-4 border-0 shadow-sm" role="alert">
-                    <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ session('error') }}
+                    <i class="fas fa-exclamation-triangle me-2"></i> {{ session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             </div>

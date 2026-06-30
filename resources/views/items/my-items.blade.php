@@ -10,7 +10,7 @@
     </div>
     <div class="col-md-4 text-md-end">
         <a href="{{ route('items.create') }}" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-2"></i>Buat Laporan Baru
+            <i class="fas fa-plus me-2"></i>Buat Laporan Baru
         </a>
     </div>
 </div>
@@ -37,7 +37,7 @@
                                         <img src="{{ $item->first_photo_url }}" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;" alt="{{ $item->title }}">
                                     @else
                                         <div class="rounded me-3 bg-light d-flex align-items-center justify-content-center text-muted" style="width: 50px; height: 50px;">
-                                            <i class="bi bi-image"></i>
+                                            <i class="fas fa-image"></i>
                                         </div>
                                     @endif
                                     <div>
@@ -69,16 +69,16 @@
                             <td class="text-end pe-4">
                                 <div class="btn-group">
                                     <a href="{{ route('items.show', $item) }}" class="btn btn-sm btn-outline-secondary" title="Lihat">
-                                        <i class="bi bi-eye"></i>
+                                        <i class="fas fa-eye"></i>
                                     </a>
                                     <a href="{{ route('items.edit', $item) }}" class="btn btn-sm btn-outline-primary" title="Edit">
-                                        <i class="bi bi-pencil"></i>
+                                        <i class="fas fa-pencil-alt"></i>
                                     </a>
                                     <form action="{{ route('items.destroy', $item) }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin ingin menghapus laporan ini?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
-                                            <i class="bi bi-trash"></i>
+                                            <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
                                 </div>
@@ -88,7 +88,7 @@
                         <tr>
                             <td colspan="5" class="text-center py-5">
                                 <div class="text-muted">
-                                    <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+                                    <i class="fas fa-inbox fs-1 d-block mb-3"></i>
                                     <p class="mb-0">Belum ada laporan yang Anda buat.</p>
                                 </div>
                             </td>

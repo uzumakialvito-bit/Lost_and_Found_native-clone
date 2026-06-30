@@ -13,7 +13,7 @@
                 <div class="row g-2 align-items-center">
                     <div class="col-md-6">
                         <div class="input-group">
-                            <span class="input-group-text bg-white border-0 ps-3 pe-1"><i class="bi bi-search text-muted"></i></span>
+                            <span class="input-group-text bg-white border-0 ps-3 pe-1"><i class="fas fa-search text-muted"></i></span>
                             <input type="text" name="q" class="form-control border-0 shadow-none" placeholder="Cari barang, deskripsi, atau lokasi..." value="{{ request('q') }}">
                         </div>
                     </div>
@@ -41,22 +41,22 @@
             Semua
         </a>
         <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Elektronik'])) }}" class="pill-category {{ request('category') == 'Elektronik' ? 'active' : '' }}">
-            💻 Elektronik
+            <i class="fas fa-laptop me-1"></i> Elektronik
         </a>
         <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Dokumen'])) }}" class="pill-category {{ request('category') == 'Dokumen' ? 'active' : '' }}">
-            📄 Dokumen
+            <i class="fas fa-file-alt me-1"></i> Dokumen
         </a>
         <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Aksesoris'])) }}" class="pill-category {{ request('category') == 'Aksesoris' ? 'active' : '' }}">
-            💍 Aksesoris
+            <i class="fas fa-ring me-1"></i> Aksesoris
         </a>
         <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Pakaian'])) }}" class="pill-category {{ request('category') == 'Pakaian' ? 'active' : '' }}">
-            👕 Pakaian
+            <i class="fas fa-tshirt me-1"></i> Pakaian
         </a>
         <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Kartu Identitas'])) }}" class="pill-category {{ request('category') == 'Kartu Identitas' ? 'active' : '' }}">
-            💳 Kartu Identitas
+            <i class="fas fa-id-card me-1"></i> Kartu Identitas
         </a>
         <a href="{{ route('home', array_merge(request()->query(), ['category' => 'Lainnya'])) }}" class="pill-category {{ request('category') == 'Lainnya' ? 'active' : '' }}">
-            📦 Lainnya
+            <i class="fas fa-box me-1"></i> Lainnya
         </a>
     </div>
 
@@ -69,7 +69,7 @@
                         <img src="{{ $item->first_photo_url }}" class="w-100 h-100" alt="{{ $item->title }}" style="object-fit: cover;" onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef2ff/6366f1?text=Tanpa+Foto';">
                         <div class="position-absolute top-0 end-0 m-3">
                             <span class="badge badge-custom {{ $item->type == 'lost' ? 'badge-lost' : 'badge-found' }} shadow-sm">
-                                <i class="bi {{ $item->type == 'lost' ? 'bi-search' : 'bi-check-circle' }} me-1"></i> {{ $item->type_label }}
+                                <i class="fas {{ $item->type == 'lost' ? 'fa-search' : 'fa-check-circle' }} me-1"></i> {{ $item->type_label }}
                             </span>
                         </div>
                         <div class="position-absolute bottom-0 start-0 m-3">
@@ -82,11 +82,11 @@
                         <h5 class="card-title fw-bold mb-3 text-truncate">{{ $item->title }}</h5>
                         <div class="mb-3">
                             <div class="d-flex align-items-center text-muted small mb-2">
-                                <i class="bi bi-geo-alt-fill text-danger me-2"></i> 
+                                <i class="fas fa-map-marker-alt text-danger me-2"></i> 
                                 <span class="text-truncate">{{ $item->location }}</span>
                             </div>
                             <div class="d-flex align-items-center text-muted small">
-                                <i class="bi bi-clock-fill text-primary me-2"></i> 
+                                <i class="fas fa-clock text-primary me-2"></i> 
                                 <span>{{ $item->created_at->diffForHumans() }}</span>
                             </div>
                         </div>
@@ -95,7 +95,7 @@
                                 <img src="{{ $item->user->avatar_url }}" class="rounded-circle me-2" width="24" height="24">
                                 <span class="small text-muted text-truncate" style="max-width: 100px;">{{ $item->user->name }}</span>
                             </div>
-                            <a href="{{ route('items.show', $item) }}" class="btn btn-sm btn-light rounded-pill px-3 fw-bold text-primary">Detail <i class="bi bi-arrow-right ms-1"></i></a>
+                            <a href="{{ route('items.show', $item) }}" class="btn btn-sm btn-light rounded-pill px-3 fw-bold text-primary">Detail <i class="fas fa-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>

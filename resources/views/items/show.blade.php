@@ -28,7 +28,7 @@
                 </div>
             @else
                 <div class="bg-light text-center py-5" style="height: 300px; display: flex; align-items: center; justify-content: center;">
-                    <span class="text-muted"><i class="bi bi-camera me-2"></i>Tidak ada foto</span>
+                    <span class="text-muted"><i class="fas fa-camera me-2"></i>Tidak ada foto</span>
                 </div>
             @endif
 
@@ -36,7 +36,7 @@
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
                         <span class="badge {{ $item->type == 'lost' ? 'bg-danger' : 'bg-success' }} mb-2 px-3 py-2">
-                            Laporan {{ $item->type_label }}
+                            <i class="fas {{ $item->type == 'lost' ? 'fa-search' : 'fa-check-circle' }} me-1"></i> Laporan {{ $item->type_label }}
                         </span>
                         <span class="badge bg-secondary mb-2 px-3 py-2 ms-1">
                             {{ $item->category }}
@@ -52,15 +52,15 @@
                     @can('update', $item)
                         <div class="dropdown">
                             <button class="btn btn-light" type="button" data-bs-toggle="dropdown">
-                                <i class="bi bi-three-dots-vertical"></i>
+                                <i class="fas fa-ellipsis-v"></i>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="{{ route('items.edit', $item) }}"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                                <li><a class="dropdown-item" href="{{ route('items.edit', $item) }}"><i class="fas fa-pencil-alt me-2"></i>Edit</a></li>
                                 <li>
                                     <form action="{{ route('items.destroy', $item) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus laporan ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="dropdown-item text-danger"><i class="bi bi-trash me-2"></i>Hapus</button>
+                                        <button type="submit" class="dropdown-item text-danger"><i class="fas fa-trash me-2"></i>Hapus</button>
                                     </form>
                                 </li>
                             </ul>
@@ -69,9 +69,9 @@
                 </div>
 
                 <p class="text-muted mb-4">
-                    <i class="bi bi-clock me-1"></i> Diposting {{ $item->created_at->translatedFormat('d M Y, H:i') }}
+                    <i class="fas fa-clock me-1"></i> Diposting {{ $item->created_at->translatedFormat('d M Y, H:i') }}
                     <span class="mx-2">•</span>
-                    <i class="bi bi-geo-alt me-1"></i> Lokasi: <strong>{{ $item->location }}</strong>
+                    <i class="fas fa-map-marker-alt me-1"></i> Lokasi: <strong>{{ $item->location }}</strong>
                 </p>
 
                 <h5 class="fw-bold">Deskripsi</h5>
@@ -97,11 +97,11 @@
                 <div class="d-grid gap-2">
                     @if($item->user->phone)
                         <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $item->user->phone) }}" target="_blank" class="btn btn-success">
-                            <i class="bi bi-whatsapp me-2"></i>Hubungi WhatsApp
+                            <i class="fab fa-whatsapp me-2"></i>Hubungi WhatsApp
                         </a>
                     @endif
                     <a href="mailto:{{ $item->user->email }}" class="btn btn-outline-primary">
-                        <i class="bi bi-envelope me-2"></i>Kirim Email
+                        <i class="fas fa-envelope me-2"></i>Kirim Email
                     </a>
                 </div>
             </div>
