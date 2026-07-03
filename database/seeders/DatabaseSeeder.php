@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
         ]);
 
-        // 2. Membuat akun Pengguna Biasa (Mahasiswa)
+        // 2. Membuat akun Pengguna  (Mahasiswa)
         $users = [
             User::factory()->create([
                 'name' => 'Fahru Alvito',
